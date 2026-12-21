@@ -17,3 +17,8 @@ updates:
     groups:
       npm-minor-patch:
         update-types: ["minor", "patch"]
+    ignore:
+      # typescript-eslint (via eslint-config-next) requires typescript <6.1;
+      # TS 7 breaks lint. Revisit when typescript-eslint supports TS >=7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
