@@ -6,6 +6,11 @@
 - `overrides.minimatch`: `10.2.5` to `11.0.1`.
 - `scripts/patch-better-auth.cjs` now exits 1 when no better-auth `dist/client/plugins/index.mjs` is found under any known root (it used to skip silently).
 
+## Dec 28, 2026: 1.7.15 to 1.7.32
+- `overrides["better-auth"]`: `1.7.15` to `1.7.32`, for GHSA-q747-mqgr-4gh7 (high, fixed in 1.7.16).
+- `overrides.domutils`: `4.1.2`, for the domutils <=4.0.2 advisories. It reaches us through html-to-text 9, which still asks for domutils 3; html-to-text gives the same text with 4.1.2.
+- The manual smoke checklist below still applies.
+
 ## Why the override goes beyond what `@neondatabase/auth` declares
 `@neondatabase/auth` pins `better-auth` to exactly 1.7.6, which is vulnerable to
 GHSA-965c-763c-88jm (critical) and GHSA-r4xp-prcw-77qf (high); both are fixed in 1.7.7.
